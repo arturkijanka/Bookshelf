@@ -1,0 +1,259 @@
+<!doctype html>
+
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script type="module" src="./js/main.js"></script>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/layout.css" />
+    <link rel="stylesheet" href="./css/components.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+
+    <title>BookShelf</title>
+  </head>
+
+  <body>
+    <div class="page">
+      <header>
+        <div class="btn-header">
+          <button
+            id="btn-menu"
+            type="button"
+            aria-expanded="false"
+            aria-controls="main-nav"
+          >
+            ☰
+          </button>
+        </div>
+
+        <h1>BookShelf</h1>
+      </header>
+
+      <div class="apparea">
+        <nav id="main-nav">
+          <div class="btn-menu-roll">
+            <button
+              id="btn-menu-roll"
+              type="button"
+              title="Zwiń menu"
+              aria-pressed="false"
+              aria-controls="main-nav"
+            >
+              ☰
+            </button>
+          </div>
+
+          <a href="#dashboard" title="Dashboard" aria-label="Dashboard">
+            <span class="nav-icon" aria-hidden="true">⊞</span>
+            <span class="nav-text">Dashboard</span></a
+          >
+          <a
+            href="#my-lib"
+            title="Moja biblioteka"
+            aria-label="Moja biblioteka"
+          >
+            <span class="nav-icon" aria-hidden="true">🕮</span>
+            <span class="nav-text">Moja biblioteka</span></a
+          >
+          <a href="#add-book" title="Dodaj książkę" aria-label="Dodaj książkę">
+            <span class="nav-icon" aria-hidden="true">⊕</span>
+            <span class="nav-text">Dodaj książkę</span></a
+          >
+          <a href="#statistics" title="Statystyki" aria-label="Statystyki">
+            <span class="nav-icon" aria-hidden="true">🗠</span>
+            <span class="nav-text">Statystyki</span></a
+          >
+          <button type="button" id="btn-theme" title="Zmień motyw">
+            Motyw
+          </button>
+        </nav>
+
+        <main>
+          <section id="dashboard">
+            <h2 id="h-dashboard">Witaj użytkowniku</h2>
+            <div class="dashboard"></div>
+          </section>
+
+          <section id="my-lib">
+            <h2 id="h-my-lib">Moja Biblioteka</h2>
+            <div class="filter-my-books">
+              <p>Filtruj:</p>
+              <label for="filter-search">Wyszukaj:</label>
+              <input
+                type="text"
+                id="filter-search"
+                name="filter-search"
+                placeholder="Wpisz tytuł lub autora..."
+              />
+              <label for="filter-genre">Gatunek: </label>
+              <select id="filter-genre" name="filter-genre">
+                <option value="" selected>Wszystkie gatunki</option>
+                <option value="criminal">Kryminał</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="documentary">Dokument</option>
+                <option value="s-f">Science-fiction</option>
+                <option value="romans">Romans</option>
+                <option value="inne">Inne</option>
+              </select>
+
+              <label for="filter-status">Status: </label>
+              <select id="filter-status" name="filter-status">
+                <option value="" selected>Wszystkie statusy</option>
+                <option value="unread">Do przeczytania</option>
+                <option value="reading">W trakcie czytania</option>
+                <option value="read">Przeczytana</option>
+              </select>
+            </div>
+            <div class="my-books">
+              <ul id="my-books-list"></ul>
+            </div>
+          </section>
+
+          <section id="add-book">
+            <h2 id="h-add-book">Dodaj książkę</h2>
+            <div id="form-add-book_group">
+              <form id="form-add-book" novalidate>
+                <label for="form-book-title">Tytuł książki: </label>
+                <input
+                  type="text"
+                  id="form-book-title"
+                  name="form-book-title"
+                  required
+                  placeholder="Podaj tytuł..."
+                />
+
+                <label for="form-book-author">Autor: </label>
+                <input
+                  type="text"
+                  id="form-book-author"
+                  name="form-book-author"
+                  required
+                  placeholder="Podaj autora..."
+                />
+
+                <label for="form-genre">Gatunek: </label>
+                <select id="form-genre" name="form-genre" required>
+                  <option value="" disabled selected>Wybierz gatunek</option>
+                  <option value="criminal">Kryminał</option>
+                  <option value="fantasy">Fantasy</option>
+                  <option value="documentary">Dokument</option>
+                  <option value="s-f">Science-fiction</option>
+                  <option value="romans">Romans</option>
+                  <option value="inne">Inne</option>
+                </select>
+
+                <label for="form-page-count">Liczba stron: </label>
+                <input
+                  type="number"
+                  id="form-page-count"
+                  name="form-page-count"
+                  min="1"
+                  required
+                  placeholder="0"
+                />
+
+                <label for="form-status">Status: </label>
+                <select id="form-status" name="form-status" required>
+                  <option value="" disabled selected>Wybierz status</option>
+                  <option value="unread">Do przeczytania</option>
+                  <option value="reading">W trakcie czytania</option>
+                  <option value="read">Przeczytana</option>
+                </select>
+
+                <button type="submit" id="form-add-book-btn">
+                  Dodaj książkę
+                </button>
+              </form>
+            </div>
+          </section>
+
+          <section id="statistics">
+            <h2 id="h-stats">Statystyki</h2>
+            <div class="stats">
+              <ul id="stats-list"></ul>
+            </div>
+            <div id="chart-container">
+              <svg id="books-chart" viewBox="0 0 200 200">
+              </svg>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <footer></footer>
+    </div>
+    <div id="notification" role="status"></div>
+    <dialog class="status-popup" id="status-popup">
+      <h3>Zmień status książki</h3>
+      <select id="status-popup-select" name="status-popup-select" required>
+        <option value="" disabled selected>Wybierz status</option>
+        <option value="unread">Do przeczytania</option>
+        <option value="reading">W trakcie czytania</option>
+        <option value="read">Przeczytana</option>
+      </select>
+      <button type="button" id="save-popup">Zapisz</button>
+      <button type="button" id="close-popup">Anuluj</button>
+    </dialog>
+
+    <dialog class="edit-book-drawer" id="edit-book-dialog">
+      <h3>Edytuj książkę</h3>
+
+      <form id="edit-book">
+      <label for="edit-book-title">Tytuł książki: </label>
+      <input
+        type="text"
+        id="edit-book-title"
+        name="edit-book-title"
+        required
+        placeholder="Podaj tytuł..."
+      />
+
+      <label for="edit-book-author">Autor: </label>
+      <input
+        type="text"
+        id="edit-book-author"
+        name="edit-book-author"
+        required
+        placeholder="Podaj autora..."
+      />
+
+      <label for="edit-genre">Gatunek: </label>
+      <select id="edit-genre" name="edit-genre" required>
+        <option value="" disabled selected>Wybierz gatunek</option>
+        <option value="criminal">Kryminał</option>
+        <option value="fantasy">Fantasy</option>
+        <option value="documentary">Dokument</option>
+        <option value="s-f">Science-fiction</option>
+        <option value="romans">Romans</option>
+        <option value="inne">Inne</option>
+      </select>
+
+      <label for="edit-status-select">Status: </label>
+      <select id="edit-status-select" name="edit-status-select" required>
+        <option value="" disabled selected>Wybierz status</option>
+        <option value="unread">Do przeczytania</option>
+        <option value="reading">W trakcie czytania</option>
+        <option value="read">Przeczytana</option>
+      </select>
+
+      <label for="edit-page-count">Liczba stron: </label>
+      <input
+        type="number"
+        id="edit-page-count"
+        name="edit-page-count"
+        min="1"
+        required
+        placeholder="0"
+      />
+
+      <button type="button" id="save-edit-book">Zapisz</button>
+      <button type="button" id="close-edit-book">Anuluj</button>
+      </form>
+    </dialog>
+
+    <dialog class="delete-book-drawer" id="delete-book-dialog">
+      
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+@media (max-width: 768px) {
+    .apparea {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+        "nav"
+        "content";
+
+    }
+
+    .btn-header button {
+        display: block;
+    }
+
+    nav {
+        display: none;
+    }
+
+    nav.menu-open {
+        display: flex;
+    }
+
+    #btn-menu-roll {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) {
+    nav.menu-collapsed{
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+    }
+
+    nav.menu-collapsed a {
+        justify-content: center;
+    }
+
+    nav.menu-collapsed .nav-text {
+        display: none;
+    }
+    .apparea:has(nav.menu-collapsed) {
+        grid-template-columns: 70px 1fr;
+    }
+   
+}
