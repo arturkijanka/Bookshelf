@@ -9,4 +9,3 @@ renderBooks();
 calcStats();
 renderStats();
 
-// Funkcjonalność sortowania książek
