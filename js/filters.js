@@ -19,7 +19,7 @@ function filterBooksStatus(array) {
     const filteredBooks = array.filter(book => book.status === filterStatus);
     return filteredBooks;
 }
-/*
+
 function filterBookSearch(array){
     const filterSearch = filterInputSearch.value.toLowerCase().trim();
     if(filterSearch === "") {
@@ -39,4 +39,4 @@ export function filterBooks(array) {
     const bkByStatus = filterBooksStatus(bkByGenre);
     const bkBySearch = filterBookSearch(bkByStatus);
     return bkBySearch;    
-}*/
+}
