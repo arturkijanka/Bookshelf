@@ -22,6 +22,12 @@ import { saveLibrary } from "./storage.js";
 import { validEditForm } from "./validation.js";
 import { calcStats, statsBk, percentBkR  } from "./statistics.js";
 
+const STATUS_LABELS = {
+  unread: "Do przeczytania",
+  reading: "W trakcie czytania",
+  read: "Przeczytana",
+};
+
 export function renderBooks() {
   bookList.textContent = "";
   const filteredBooks = filterBooks(library);
@@ -41,7 +47,7 @@ export function renderBooks() {
     const bkAuthor = document.createElement("p");
     bkAuthor.textContent = book.author;
     const bkStatus = document.createElement("p");
-    bkStatus.textContent = `Status: ${book.status}`;
+    bkStatus.textContent = `Status: ${STATUS_LABELS[book.status]}`;
     const bkMenu = document.createElement("div");
     bkMenu.classList.add("book-menu");
     const btnStatus = bkMenuStatusBtn(book);
@@ -232,7 +238,7 @@ export function renderStats() {
   listEl.classList.add("stat-card");
   const cntStat = document.createElement("div");
   const bkTotal = document.createElement("h3");
-  bkTotal.textContent = `Wszytkie książki: ${statsBk.total}`;
+  bkTotal.textContent = `Wszystkie książki: ${statsBk.total}`;
   const bkRead = document.createElement("p");
   bkRead.textContent = `Przeczytane: ${statsBk.read}`;
   const bkUnread = document.createElement("p");
